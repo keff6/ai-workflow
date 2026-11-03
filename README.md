@@ -11,8 +11,8 @@ project. Copy this folder in, fill in the placeholders, go.
 
 ## What this is
 
-- **4 review agents** (`.claude/agents/`) — on-demand specialists for code quality,
-  duplication, UI review, and architecture documentation.
+- **5 agents** (`.claude/agents/`) — on-demand specialists for code quality,
+  duplication, UI review, architecture documentation, and teaching the code to you.
 - **A `/feature` skill** (`.claude/skills/feature/`) — manages a feature's full
   lifecycle from spec to merge, via `context/current-feature.md` as its working file.
 - **Steering files** (`CLAUDE.md`, `AGENTS.md`, `context/ai-interaction.md`,
@@ -65,7 +65,9 @@ feature pipeline costs more time than it saves. Use lite mode instead:
 2. Per slice: `/feature load slice 1` → `/feature start` → `/feature review` →
    `/feature complete`. No branches; one commit per slice on the current branch.
 3. At the end: `/feature explain` for a walkthrough of the code, and the
-   `architecture-reporter` agent for interview talking points and likely questions. The
+   `architecture-reporter` agent for interview talking points and likely questions. If the
+   stack is new to you, the `code-tutor` agent turns a slice or file into a lesson with
+   the vocabulary and likely questions. The
    SPEC.md Decisions log becomes your README's "Decisions and trade-offs" section.
 
 Practice it once before the real interview, and be ready to do it by hand if you can't
@@ -90,7 +92,7 @@ flowchart TD
     HIST -.resets to blank.-> CF
 ```
 
-The 4 agents sit outside this loop — invoked manually, whenever a review/report is
+The 5 agents sit outside this loop — invoked manually, whenever a review/report is
 actually wanted, not on every feature:
 
 ```mermaid
@@ -109,6 +111,7 @@ flowchart LR
         RSc["refactor-scanner"]
         UIr["ui-reviewer"]
         AR["architecture-reporter"]
+        CT["code-tutor"]
     end
     Steering -.governs.-> Loop
     Loop -."invoke as needed".-> Agents
@@ -124,6 +127,7 @@ flowchart LR
 | `refactor-scanner` | Finds duplicated logic and suggests concrete utility-function extractions (DRY audit) | Glob, Grep, Read, IDE diagnostics |
 | `ui-reviewer` | Drives Playwright to check layout, responsiveness, and accessibility across breakpoints | Read, Glob, Grep, Playwright MCP |
 | `architecture-reporter` | Documents *why* the codebase is built the way it is, with evidence and trade-offs — for onboarding or interview prep | Read, Grep, Glob, Bash, Write |
+| `code-tutor` | Explains a feature (current or past), files or a snippet as a lesson: concepts, idioms, trade-offs, interview answers, self-check. Saves to `docs/learning/` | Read, Grep, Glob, Bash, Write |
 
 ### `/feature` actions (`.claude/skills/feature/actions/`)
 
@@ -181,7 +185,7 @@ Also concrete, not hypothetical:
 
 - **`current-feature.md` tracks exactly one feature at a time.** Parallel work
   needs manual care — there's no built-in support for two features in flight.
-- **The 4 agents are manual, not wired in.** Nothing automatically runs
+- **The 5 agents are manual, not wired in.** Nothing automatically runs
   `code-scanner` before a commit or `ui-reviewer` after a UI change — it depends on
   remembering to invoke them.
 - **`ROADMAP.md` drifts.** Scope changes discovered mid-spec (e.g. a field getting

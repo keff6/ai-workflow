@@ -24,3 +24,6 @@ What changed and why.
 ## How It All Connects
 
 Brief summary of the data/control flow between these files.
+
+For a teaching walkthrough with concepts, vocabulary and interview prep, use the
+`code-tutor` agent instead.
