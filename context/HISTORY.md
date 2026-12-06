@@ -12,3 +12,8 @@ Entry format:
 - **Why:** <reasoning>
 - **Deviations from spec:** <confirmed changes, or "none">
 ```
+
+## 2026-12-06 — Semantic versioning and releases
+- **What:** Added SemVer starting at 0.1.0. `install.py` has a `VERSION` constant and a `--version` flag, and `--ref` now defaults to the matching `vX.Y.Z` tag instead of `master`. The feature skill's SKILL.md gained a `version:` frontmatter field. Added `CHANGELOG.md` (Keep a Changelog) and `scripts/release.py`, which bumps both version sources, dates the changelog section and builds `dist/ai-workflow-vX.Y.Z.zip` plus release notes, without committing or tagging. The README now has a "Versioning & releases" section defining major, minor and patch for the kit.
+- **Why:** The kit is being listed on Agensi.io, which reads `version` from SKILL.md, requires increasing numeric versions that can't be changed after upload, and takes a changelog of up to 2,000 characters per version. Pinning installs to tags means users get a named release rather than whatever is on master. Starting at 0.x keeps room to change the workflow structure before committing to 1.0.0.
+- **Deviations from spec:** No spec file; built from an approved plan. Open item: the Agensi ZIP contains only the `feature` skill, so how the listing presents the agents and installer is still undecided.
