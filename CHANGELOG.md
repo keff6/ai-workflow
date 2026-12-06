@@ -5,7 +5,7 @@ All notable changes to this kit are documented here. The format follows
 [Semantic Versioning](https://semver.org/) — see "Versioning & releases" in the README
 for what counts as a breaking change.
 
-Keep each release entry under 2,000 characters: it is pasted as-is into the Agensi
+Keep each release entry under 2,000 characters: it is pasted as-is into the marketplace
 version changelog.
 
 ## [Unreleased]

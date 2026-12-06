@@ -6,7 +6,7 @@ Usage:
 
 Bumps the version in install.py and the feature skill's SKILL.md, turns the CHANGELOG's
 [Unreleased] section into the new release, and builds dist/ai-workflow-vX.Y.Z.zip for
-the Agensi upload. It never commits, tags or pushes: it prints those commands for you.
+the marketplace upload. It never commits, tags or pushes: it prints those commands for you.
 """
 
 import argparse
@@ -24,7 +24,8 @@ SKILL = SKILL_DIR / "SKILL.md"
 CHANGELOG = ROOT / "CHANGELOG.md"
 DIST = ROOT / "dist"
 BRANCH = "master"
-AGENSI_CHANGELOG_LIMIT = 2000
+MARKETPLACE = "the marketplace"  # name it here once a listing is confirmed
+MARKETPLACE_CHANGELOG_LIMIT = 2000  # max characters per version changelog
 
 VERSION_RE = re.compile(r'^VERSION = "(\d+\.\d+\.\d+)"', re.M)
 SKILL_VERSION_RE = re.compile(r"^version: .*$", re.M)
@@ -77,15 +78,15 @@ def roll_changelog(new):
     body = match.group(1).strip()
     if not body:
         sys.exit("error: the [Unreleased] section of CHANGELOG.md is empty — describe the release first")
-    if len(body) > AGENSI_CHANGELOG_LIMIT:
-        sys.exit(f"error: release notes are {len(body)} characters; Agensi allows {AGENSI_CHANGELOG_LIMIT}")
+    if len(body) > MARKETPLACE_CHANGELOG_LIMIT:
+        sys.exit(f"error: release notes are {len(body)} characters; {MARKETPLACE} allows {MARKETPLACE_CHANGELOG_LIMIT}")
     section = f"## [Unreleased]\n\n## [{new}] - {date.today().isoformat()}\n\n{body}\n\n"
     CHANGELOG.write_text(text[:match.start()] + section + text[match.end():])
     return body
 
 
 def build_zip(new):
-    """Zip the feature skill folder (what Agensi lists) under a single top-level folder."""
+    """Zip the feature skill folder (what the marketplace lists) under a single top-level folder."""
     DIST.mkdir(exist_ok=True)
     out = DIST / f"ai-workflow-v{new}.zip"
     files = git("ls-files", str(SKILL_DIR.relative_to(ROOT))).splitlines()
@@ -129,7 +130,7 @@ def main():
     print(f"  git push origin {BRANCH} {tag}")
     print(f"  gh release create {tag} {archive.relative_to(ROOT)} --title {tag} "
           f"--notes-file {notes_file.relative_to(ROOT)}   # optional\n")
-    print(f"Then upload {archive.relative_to(ROOT)} to Agensi as version {new} with this changelog:\n")
+    print(f"Then upload {archive.relative_to(ROOT)} to {MARKETPLACE} as version {new} with this changelog:\n")
     print(notes)
 
 

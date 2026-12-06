@@ -120,7 +120,7 @@ workflow structure has settled. Conventional commits map onto this: `fix:` → p
    `dist/ai-workflow-vX.Y.Z.zip` plus release notes. It does not commit or tag.
 3. Run the commit, tag and push commands it prints. Push the tag together with `master`:
    the installer on `master` defaults to that tag.
-4. Optionally `gh release create`, then upload the zip to Agensi as the same version,
+4. Optionally `gh release create`, then upload the zip to the marketplace as the same version,
    pasting the printed changelog.
 
 ## Interview / time-boxed mode
