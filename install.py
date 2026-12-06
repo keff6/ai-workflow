@@ -24,7 +24,7 @@ import urllib.request
 from pathlib import Path, PurePosixPath
 
 REPO = "keff6/ai-workflow"
-VERSION = "0.1.0"  # bumped by scripts/release.py; the default --ref is v<VERSION>
+VERSION = "0.1.1"  # bumped by scripts/release.py; the default --ref is v<VERSION>
 TARGETS = ["claude", "codex", "cursor", "copilot", "gemini"]
 COMMON_PATHS = ["context", "AGENTS.md"]
 MODE_LINE = "**Workflow mode:** full"
