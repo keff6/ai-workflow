@@ -93,6 +93,7 @@ def build_zip(new):
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
         for rel in files:
             zf.write(ROOT / rel, Path("feature") / Path(rel).relative_to(SKILL_DIR.relative_to(ROOT)))
+        zf.write(ROOT / "LICENSE", Path("feature") / "LICENSE")
     return out, len(files)
 
 

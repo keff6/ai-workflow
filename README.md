@@ -278,4 +278,9 @@ The kit has since grown well beyond that starting point: most of the agents are 
 the existing skills were reworked and new ones added, and the `feature` skill is adapted
 to my own workflow. Multi-agent support, the one-line `curl` installer, lite mode and
 versioning were added on top.
+Portions derived from that course's repository are used under the MIT License;
+see [LICENSE](LICENSE).
 
+## License
+
+MIT, see [LICENSE](LICENSE).

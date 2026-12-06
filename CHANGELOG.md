@@ -10,6 +10,10 @@ version changelog.
 
 ## [Unreleased]
 
+### Added
+- MIT `LICENSE`, keeping the copyright notice of the course repository the kit
+  started from. The release zip now includes it.
+
 ## [0.1.1] - 2026-12-06
 
 ### Fixed
