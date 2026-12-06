@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this kit are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/) — see "Versioning & releases" in the README
+for what counts as a breaking change.
+
+Keep each release entry under 2,000 characters: it is pasted as-is into the Agensi
+version changelog.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-06
+
+First public release.
+
+### Added
+- `feature` skill: spec-driven lifecycle with `kickoff` (and `kickoff lite` for
+  time-boxed work), `generate`, `load`, `start`, `test`, `review`, `explain` and
+  `complete` actions.
+- Five on-demand agents: `code-scanner`, `refactor-scanner` (TS/Node, Python, Go),
+  `ui-reviewer` (Playwright), `architecture-reporter` and `code-tutor`.
+- Steering and context files: `AGENTS.md`, `ai-interaction.md`, `coding-standards.md`,
+  PRD, roadmap and spec templates, append-only `HISTORY.md`.
+- `install.py`: one-line installer that renders the kit for Claude Code, Codex CLI,
+  Cursor, GitHub Copilot (VS Code) and Gemini CLI, with optional Playwright MCP and
+  merge-not-overwrite for config files.
+- `install.py --version`; installs default to the matching release tag (`--ref master`
+  for the latest development version).

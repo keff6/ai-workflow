@@ -1,6 +1,7 @@
 ---
 name: feature
 description: Spec-driven feature workflow - kickoff a new project, generate or load specs, then start, test, review, explain and complete each feature
+version: 0.1.0
 argument-hint: kickoff [lite]|generate|load|start|test|review|explain|complete
 ---
 

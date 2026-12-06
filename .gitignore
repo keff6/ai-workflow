@@ -16,3 +16,6 @@ CLAUDE.md
 .gemini/
 .github/agents/
 .github/skills/
+
+# Release artifacts built by scripts/release.py
+dist/

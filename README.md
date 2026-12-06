@@ -45,7 +45,8 @@ from `AGENTS.md`. Only `AGENTS.md`, `coding-standards.md`, and `ROADMAP.md` (or
    `--agents claude,codex,cursor,copilot,gemini` (or `all`), `--lite`/`--no-lite` and
    `--playwright`/`--no-playwright`. Existing files are skipped unless you add `--force`;
    MCP and settings files are merged, keeping your own entries. `--dry-run` previews,
-   `--ref <tag>` pins a version, `--source <dir>` installs from a local checkout.
+   `--ref <tag>` picks a version (default: the release matching the script; `--ref master`
+   for the latest development version), `--source <dir>` installs from a local checkout.
    It can be an empty folder — kickoff will scaffold the project.
 2. Run `/feature kickoff <assignment text or file>` (`$feature kickoff` in Codex). Answer its questions, approve the
    stack and slices; it scaffolds with the official generator, makes sure
@@ -87,6 +88,40 @@ To work on the kit with an agent, generate its files locally (they are gitignore
 
 Tool file layouts were checked against each tool's docs in December 2026; they change
 often, so re-check when a tool ships a major update.
+
+## Versioning & releases
+
+The kit follows [Semantic Versioning](https://semver.org/); changes are listed in
+[CHANGELOG.md](CHANGELOG.md). `python3 install.py --version` prints the version, and an
+install downloads the matching `vX.Y.Z` tag. To pin a specific release:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/keff6/ai-workflow/v0.1.0/install.py | python3 -
+# or: python3 install.py --ref v0.1.0
+```
+
+The "public API" is whatever an existing project depends on:
+
+| Bump | When | Examples |
+|---|---|---|
+| **Major** | Breaks projects or habits built on an earlier version | Renaming/removing a `feature` action; changing the names or required structure of context files (`current-feature.md`, `SPEC.md`, `HISTORY.md`, spec format); renaming/removing installer flags; moving generated files |
+| **Minor** | New, backward-compatible functionality | A new action, agent, supported tool, installer flag or optional section |
+| **Patch** | Backward-compatible fixes | Prompt wording, installer bugs, docs |
+
+While on `0.x`, breaking changes bump the minor version (0.1 → 0.2); 1.0.0 comes once the
+workflow structure has settled. Conventional commits map onto this: `fix:` → patch,
+`feat:` → minor, `feat!:` / a `BREAKING CHANGE:` footer → major.
+
+**Cutting a release** (from a clean `master`):
+
+1. Describe the changes under `## [Unreleased]` in `CHANGELOG.md` and commit.
+2. `python3 scripts/release.py <major|minor|patch|X.Y.Z>` — bumps the version in
+   `install.py` and the skill's `SKILL.md`, dates the changelog section, and builds
+   `dist/ai-workflow-vX.Y.Z.zip` plus release notes. It does not commit or tag.
+3. Run the commit, tag and push commands it prints. Push the tag together with `master`:
+   the installer on `master` defaults to that tag.
+4. Optionally `gh release create`, then upload the zip to Agensi as the same version,
+   pasting the printed changelog.
 
 ## Interview / time-boxed mode
 

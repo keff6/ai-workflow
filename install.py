@@ -4,7 +4,7 @@
 Usage:
     curl -fsSL https://raw.githubusercontent.com/keff6/ai-workflow/master/install.py | python3 - [target]
     python3 install.py [target] [--agents claude,codex,cursor,copilot,gemini|all]
-                       [--ref REF | --source DIR] [--force] [--dry-run] [--lite] [--playwright]
+                       [--ref REF | --source DIR] [--version] [--force] [--dry-run] [--lite] [--playwright]
 
 The repo holds one tool-neutral source (AGENTS.md, context/, kit/); this script writes
 each agent's native files from it. Existing files are never overwritten unless --force
@@ -23,6 +23,7 @@ import urllib.request
 from pathlib import Path, PurePosixPath
 
 REPO = "keff6/ai-workflow"
+VERSION = "0.1.0"  # bumped by scripts/release.py; the default --ref is v<VERSION>
 TARGETS = ["claude", "codex", "cursor", "copilot", "gemini"]
 COMMON_PATHS = ["context", "AGENTS.md"]
 MODE_LINE = "**Workflow mode:** full"
@@ -340,7 +341,9 @@ def main():
     parser = argparse.ArgumentParser(description=f"Install the {REPO} kit into a project folder.")
     parser.add_argument("target", nargs="?", default=".", help="project folder (default: current dir)")
     parser.add_argument("--agents", help=f"comma-separated: {','.join(TARGETS)} or all (asked if omitted)")
-    parser.add_argument("--ref", default="master", help="branch, tag or commit to install (default: master)")
+    parser.add_argument("--version", action="version", version=f"ai-workflow {VERSION}")
+    parser.add_argument("--ref", default=f"v{VERSION}",
+                        help=f"branch, tag or commit to install (default: v{VERSION}, this script's release)")
     parser.add_argument("--source", help="install from a local checkout of the kit instead of GitHub")
     parser.add_argument("--force", action="store_true", help="overwrite files that already exist")
     parser.add_argument("--dry-run", action="store_true", help="show what would happen, write nothing")
@@ -364,6 +367,8 @@ def main():
     playwright = args.playwright if args.playwright is not None else ask(
         "Include Playwright MCP (used by the ui-reviewer agent)?", default=True)
 
+    source = args.source or f"{REPO}@{args.ref}"
+    print(f"ai-workflow v{VERSION} · installing from {source}")
     with tempfile.TemporaryDirectory() as tmp:
         if args.source:
             root = Path(args.source).resolve()
