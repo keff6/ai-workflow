@@ -270,3 +270,12 @@ Also concrete, not hypothetical:
   but nothing gates a push automatically. An agent hook that runs typecheck/lint
   after edits, plus a CI workflow, would close this.
 
+## Acknowledgements
+
+This workflow was inspired by, and initially based on, Brad Traversy's
+[Coding With AI - Planning To Production](https://www.codingwithaicourse.com/) course.
+The kit has since grown well beyond that starting point: most of the agents are new,
+the existing skills were reworked and new ones added, and the `feature` skill is adapted
+to my own workflow. Multi-agent support, the one-line `curl` installer, lite mode and
+versioning were added on top.
+
