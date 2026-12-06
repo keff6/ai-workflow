@@ -13,12 +13,12 @@ answers seem obvious: in an interview the user may need to check them with the i
 
 ## 0. Check where you are
 
-- Read $ARGUMENTS after "kickoff". If it starts with `lite`, use lite mode; strip the word.
+- Read the arguments after "kickoff". If it starts with `lite`, use lite mode; strip the word.
 - Look at the current directory:
   - **Empty (or only this kit's files):** you will scaffold in step 4.
   - **Existing project** (`package.json`, `pyproject.toml`, `go.mod`, etc.): skip
     scaffolding, but still do steps 1–3 and 5–6 against the real code.
-- If `CLAUDE.md` or the context files already contain real (non-placeholder) content,
+- If `AGENTS.md` or the context files already contain real (non-placeholder) content,
   stop and ask before overwriting anything.
 
 ## 1. Get the assignment
@@ -65,7 +65,7 @@ Reply with, in this order:
 
 ## 5. Build the feedback loop
 
-The goal is that Claude can check its own work from the first feature on.
+The goal is that the agent can check its own work from the first feature on.
 
 - Make sure there are working commands for: dev, build, lint, typecheck, test.
 - If there is no test runner, propose the standard one for the stack (e.g. Vitest for
@@ -77,7 +77,7 @@ The goal is that Claude can check its own work from the first feature on.
 
 ## 6. Write the context
 
-Fill in `CLAUDE.md` in both modes:
+Fill in `AGENTS.md` in both modes:
 - Project name and a one-line description.
 - **Workflow mode:** `full` or `lite`.
 - The verified commands from step 5 (uncommented).
@@ -122,7 +122,7 @@ Fill in `CLAUDE.md` in both modes:
 - <decision> — <why> (append as you go; this becomes the README's "Decisions" section)
 ```
 
-In `CLAUDE.md`'s Context Files list, replace `@context/project-overview.md` with
+In `AGENTS.md`'s Context Files list, replace `@context/project-overview.md` with
 `@context/SPEC.md` so the spec loads on every session.
 
 Do not delete the unused full-mode templates in lite mode; just say they aren't used.

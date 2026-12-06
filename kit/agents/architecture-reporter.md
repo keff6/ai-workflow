@@ -1,7 +1,7 @@
 ---
 name: architecture-reporter
 description: Analyzes the codebase (or a specified part of it) and produces a markdown report of architecture and system-design decisions, each with evidence from the actual code and a plain-English justification. Use when the user wants documentation of "why the codebase is built this way" — for onboarding, technical interviews, or design-review prep. Not for code review, bug hunting, or style nitpicks.
-tools: Read, Grep, Glob, Bash, Write
+capabilities: [read, search, shell, write]
 model: inherit
 ---
 
@@ -37,7 +37,7 @@ find bugs — it's to reconstruct and explain the *decisions* embedded in it.
 
 1. **Orient.** Read `package.json`, config files (`next.config.*`, `tsconfig.json`,
    `tailwind`/`postcss` config, `prisma/schema.prisma`, `.env.example` if present), and any
-   `CLAUDE.md` / `README` / `context/*.md` files. These tell you the stack and often the
+   `AGENTS.md` / `README` / `context/*.md` files. These tell you the stack and often the
    *stated* intent — note where the code matches or diverges from stated intent.
 2. **Map the structure.** Use Glob/Grep to build a picture of how the codebase is
    organized (routing structure, component boundaries, data layer, shared utilities). Note

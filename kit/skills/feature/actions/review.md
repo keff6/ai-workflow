@@ -5,7 +5,7 @@
 2. Review all code changes made for this feature (find them as in
    [explain.md](explain.md): `git diff <default>` in full mode; uncommitted changes plus
    untracked files in lite mode).
-3. Run the checks from `CLAUDE.md` (lint, typecheck, test) rather than trusting earlier
+3. Run the checks from `AGENTS.md` (lint, typecheck, test) rather than trusting earlier
    runs.
 4. Check for:
    - ✅ Goals met — and how each was verified

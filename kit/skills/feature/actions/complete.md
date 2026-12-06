@@ -1,6 +1,6 @@
 # Complete Action
 
-1. **Run the checks** from `CLAUDE.md` (lint, typecheck, build, test). If any fail,
+1. **Run the checks** from `AGENTS.md` (lint, typecheck, build, test). If any fail,
    stop and report — do not commit.
 2. **Show what will be committed:** run `git status`. Stage only files that belong to
    this feature, by name — never `git add -A` / `git add .`. Point out any unexpected

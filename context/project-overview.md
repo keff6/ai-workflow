@@ -47,7 +47,7 @@
 
 ## 10. Non-functional requirements
 
-- **Stack:** <fill in — this should match CLAUDE.md's Stack section>
+- **Stack:** <fill in — this should match AGENTS.md's Stack section>
 - **Performance:** <any real target, or explicitly "none, at this scale">
 - **Accessibility:** <bar, if any>
 - **Deployment:** <target platform>
@@ -67,7 +67,7 @@ See `ROADMAP.md` for the full phased task breakdown.
 
 ## 14. References
 
-- `CLAUDE.md` — repo conventions and stack
+- `AGENTS.md` — repo conventions and stack
 - `ROADMAP.md` — phased task breakdown
 - `SPEC_TEMPLATE.md` — spec format for individual features
 - `context/features/*.md` — per-feature implementation specs

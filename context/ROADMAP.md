@@ -1,9 +1,9 @@
 # <Project Name> — Roadmap
 
 Spec-driven workflow: every task below gets its own file in `context/features/`, written
-*before* any code is touched. Claude Code implements against the spec, not against a
+*before* any code is touched. The agent implements against the spec, not against a
 chat message. Use `SPEC_TEMPLATE.md` to write each one, or run `/feature generate
-<phase>` to have Claude draft them from this roadmap.
+<phase>` to have the agent draft them from this roadmap.
 
 Naming convention: `context/features/<phase>-<slug>.md`, e.g. `context/features/01-navbar-layout.md`.
 Load one with `/feature load 01-navbar-layout` (or just `navbar-layout`).

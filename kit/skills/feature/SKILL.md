@@ -10,7 +10,7 @@ Manages a project from kickoff, and each feature from spec to merge.
 
 ## Working Files
 
-@context/current-feature.md
+Read `context/current-feature.md` first.
 
 - `context/current-feature.md` — the one feature in flight right now. Kept small; it is
   loaded on every session.
@@ -28,7 +28,7 @@ Manages a project from kickoff, and each feature from spec to merge.
 
 ## Workflow mode
 
-`CLAUDE.md` states **Workflow mode: full** or **lite**. If it says neither, use full.
+`AGENTS.md` states **Workflow mode: full** or **lite**. If it says neither, use full.
 
 - **full:** a branch per feature, merged into the default branch on complete.
 - **lite:** no branches. Work on the current branch, one commit per slice, tick the slice
@@ -41,7 +41,7 @@ action files, `<default>` means that branch.
 
 ## Task
 
-Execute the requested action: $ARGUMENTS
+Execute the requested action. Arguments: {{ARGS}}
 
 | Action | Description |
 |--------|-------------|

@@ -1,7 +1,8 @@
 # ai-workflow
 
-A portable `.claude/` + `context/` starter kit for running a spec-driven feature
-workflow with [Claude Code](https://claude.com/claude-code). Extracted from real use
+A portable starter kit for running a spec-driven feature workflow with an AI coding
+agent — [Claude Code](https://claude.com/claude-code), Codex CLI, Cursor, GitHub Copilot
+(VS Code) or Gemini CLI. Extracted from real use
 building [GamesCollection](../gamescollection-ai) rather than designed up front — the
 `context/current-feature.md` history in that project is the actual evidence behind the
 "what worked" / "what could be improved" notes below.
@@ -11,22 +12,22 @@ project. Copy this folder in, fill in the placeholders, go.
 
 ## What this is
 
-- **5 agents** (`.claude/agents/`) — on-demand specialists for code quality,
+- **5 agents** (`kit/agents/`) — on-demand specialists for code quality,
   duplication, UI review, architecture documentation, and teaching the code to you.
-- **A `/feature` skill** (`.claude/skills/feature/`) — manages a feature's full
+- **A `feature` skill** (`kit/skills/feature/`) — manages a feature's full
   lifecycle from spec to merge, via `context/current-feature.md` as its working file.
-- **Steering files** (`CLAUDE.md`, `AGENTS.md`, `context/ai-interaction.md`,
-  `context/coding-standards.md`) — the rules Claude follows on every session:
+- **Steering files** (`AGENTS.md`, `context/ai-interaction.md`,
+  `context/coding-standards.md`) — the rules the agent follows on every session:
   communication style, branching/commit discipline, code conventions.
 - **A spec workflow** (`context/ROADMAP.md` → `context/SPEC_TEMPLATE.md` →
-  `context/features/*.md`) — write specs before code, so Claude implements against a
+  `context/features/*.md`) — write specs before code, so the agent implements against a
   written spec instead of a chat message.
 - **A kickoff step** (`/feature kickoff`) — turns an assignment into clarifying
   questions, a stack choice, a scaffolded project with working checks, and filled-in
   context files. `/feature kickoff lite` does the same for time-boxed work (interviews).
 
-The skill and agents are written to be stack-agnostic; they read the stack and commands
-from `CLAUDE.md`. Only `CLAUDE.md`, `coding-standards.md`, and `ROADMAP.md` (or
+The skill and agents are written to be stack-agnostic and tool-agnostic; they read the stack and commands
+from `AGENTS.md`. Only `AGENTS.md`, `coding-standards.md`, and `ROADMAP.md` (or
 `SPEC.md` in lite mode) need real project content, and kickoff drafts those for you.
 
 ## Quick start
@@ -37,22 +38,55 @@ from `CLAUDE.md`. Only `CLAUDE.md`, `coding-standards.md`, and `ROADMAP.md` (or
    curl -fsSL https://raw.githubusercontent.com/keff6/ai-workflow/master/install.py | python3 -
    ```
 
-   It copies `.claude/`, `context/`, `CLAUDE.md`, `AGENTS.md`, and (optionally)
-   `.mcp.json` into the current folder (or pass a path: `python3 - ~/projects/new-app`).
-   It asks whether to use lite mode and whether to include the Playwright MCP server; skip
-   the questions with `--lite`/`--no-lite` and `--playwright`/`--no-playwright`. Existing
-   files are skipped unless you add `--force`; `--dry-run` previews, `--ref <tag>` pins a
-   version.
-   Or copy those files by hand.
+   It copies `AGENTS.md` and `context/`, then writes the native files for each agent you
+   pick (see [Supported agents](#supported-agents)) into the current folder (or pass a
+   path: `python3 - ~/projects/new-app`). It asks which agents, whether to use lite mode
+   and whether to include the Playwright MCP server; skip the questions with
+   `--agents claude,codex,cursor,copilot,gemini` (or `all`), `--lite`/`--no-lite` and
+   `--playwright`/`--no-playwright`. Existing files are skipped unless you add `--force`;
+   MCP and settings files are merged, keeping your own entries. `--dry-run` previews,
+   `--ref <tag>` pins a version, `--source <dir>` installs from a local checkout.
    It can be an empty folder — kickoff will scaffold the project.
-2. Run `/feature kickoff <assignment text or file>`. Answer its questions, approve the
+2. Run `/feature kickoff <assignment text or file>` (`$feature kickoff` in Codex). Answer its questions, approve the
    stack and slices; it scaffolds with the official generator, makes sure
-   dev/build/lint/typecheck/test work, and fills in `CLAUDE.md`,
+   dev/build/lint/typecheck/test work, and fills in `AGENTS.md`,
    `context/project-overview.md`, `context/coding-standards.md` and `context/ROADMAP.md`.
 3. Run `/feature generate <phase>` to draft specs for a phase into `context/features/`,
    or write one by hand from `SPEC_TEMPLATE.md`.
 4. Run `/feature load <spec-name>` to load a spec into `context/current-feature.md`,
    then `/feature start` to get a plan and begin.
+
+## Supported agents
+
+The repo holds one tool-neutral source; `install.py` renders it into each tool's own
+format, so there is nothing to keep in sync by hand.
+
+| Agent | Instructions | `feature` skill | Agents | MCP (Playwright) |
+|---|---|---|---|---|
+| Claude Code | `CLAUDE.md` → `@AGENTS.md` | `.claude/skills/` | `.claude/agents/*.md` | `.mcp.json` |
+| Codex CLI | `AGENTS.md` (native) | `.agents/skills/` | `.codex/agents/*.toml` | `.codex/config.toml` (trusted projects only) |
+| Cursor | `AGENTS.md` (native) | `.agents/skills/` | `.cursor/agents/*.md` | `.cursor/mcp.json` |
+| GitHub Copilot (VS Code) | `AGENTS.md` (native) | `.github/skills/` | `.github/agents/*.agent.md` | `.mcp.json` |
+| Gemini CLI | `.gemini/settings.json` `context.fileName` → `AGENTS.md` | `.agents/skills/` | `.gemini/agents/*.md` | `.gemini/settings.json` |
+
+Invoking the skill: `/feature <action>` in Claude Code and Copilot, `$feature <action>`
+in Codex; in Cursor and Gemini pick it from the skills list or just ask ("use the feature
+skill: start"). Every tool can also delegate to the agents by name.
+
+**Source layout** (edit these, not the generated folders):
+
+| Path | What it is |
+|---|---|
+| `AGENTS.md`, `context/` | Copied as-is |
+| `kit/skills/feature/` | The skill, in the open Agent Skills format. `{{ARGS}}` becomes `$ARGUMENTS` for Claude, plain wording elsewhere |
+| `kit/agents/*.md` | Agent prompts with neutral frontmatter: `capabilities: [read, search, shell, write, browser, diagnostics]` and `model: fast \| inherit`, mapped to each tool's own tool names (a capability a tool lacks is dropped; `browser` agents need `--playwright`) |
+| `kit/mcp.json` | MCP servers as `{name: {command, args, env}}` |
+
+To work on the kit with an agent, generate its files locally (they are gitignored):
+`python3 install.py . --source . --agents claude`.
+
+Tool file layouts were checked against each tool's docs in December 2026; they change
+often, so re-check when a tool ships a major update.
 
 ## Interview / time-boxed mode
 
@@ -98,7 +132,6 @@ actually wanted, not on every feature:
 ```mermaid
 flowchart LR
     subgraph Steering["Steering files (govern every session)"]
-        CM["CLAUDE.md"]
         AM["AGENTS.md"]
         AI["ai-interaction.md"]
         CS["coding-standards.md"]
@@ -119,17 +152,17 @@ flowchart LR
 
 ## Components reference
 
-### Agents (`.claude/agents/`)
+### Agents (`kit/agents/`)
 
-| Agent | Purpose | Tools |
+| Agent | Purpose | Capabilities |
 |---|---|---|
-| `code-scanner` | Scans for security, performance, and code-quality issues; groups findings by severity | Read, Glob, Grep |
-| `refactor-scanner` | Finds duplicated logic and suggests concrete utility-function extractions (DRY audit) | Glob, Grep, Read, IDE diagnostics |
-| `ui-reviewer` | Drives Playwright to check layout, responsiveness, and accessibility across breakpoints | Read, Glob, Grep, Playwright MCP |
-| `architecture-reporter` | Documents *why* the codebase is built the way it is, with evidence and trade-offs — for onboarding or interview prep | Read, Grep, Glob, Bash, Write |
-| `code-tutor` | Explains a feature (current or past), files or a snippet as a lesson: concepts, idioms, trade-offs, interview answers, self-check. Saves to `docs/learning/` | Read, Grep, Glob, Bash, Write |
+| `code-scanner` | Scans for security, performance, and code-quality issues; groups findings by severity | read, search |
+| `refactor-scanner` | Finds duplicated logic and suggests concrete utility-function extractions (DRY audit) | read, search, IDE diagnostics (Claude only) |
+| `ui-reviewer` | Drives Playwright to check layout, responsiveness, and accessibility across breakpoints | read, search, browser (Playwright MCP) |
+| `architecture-reporter` | Documents *why* the codebase is built the way it is, with evidence and trade-offs — for onboarding or interview prep | read, search, shell, write |
+| `code-tutor` | Explains a feature (current or past), files or a snippet as a lesson: concepts, idioms, trade-offs, interview answers, self-check. Saves to `docs/learning/` | read, search, shell, write |
 
-### `/feature` actions (`.claude/skills/feature/actions/`)
+### `feature` actions (`kit/skills/feature/actions/`)
 
 | Action | What it does |
 |---|---|
@@ -192,10 +225,10 @@ Also concrete, not hypothetical:
   cut) need to be synced back into the roadmap. `/feature generate` now updates it
   when writing specs changes scope, but changes found later, during implementation,
   still need a manual sync.
-- **No `settings.json` permission tuning.** Every tool call in a fresh project hits
-  default prompts — the `fewer-permission-prompts` Claude Code skill could close
-  this gap but wasn't set up here.
+- **No permission tuning.** Every tool call in a fresh project hits default prompts —
+  each tool has its own allowlist format (e.g. Claude Code's `settings.json` and the
+  `fewer-permission-prompts` skill), and the kit doesn't generate any.
 - **No CI or hooks.** `/feature start`, `review` and `complete` now run the checks,
-  but nothing gates a push automatically. A Claude Code hook that runs typecheck/lint
+  but nothing gates a push automatically. An agent hook that runs typecheck/lint
   after edits, plus a CI workflow, would close this.
 

@@ -2,7 +2,7 @@
 
 > Copy this file to `context/features/<phase>-<slug>.md` (or run `/feature generate`) and
 > fill it in before starting work. Delete sections that don't apply (e.g. no UI section
-> for a backend-only feature). Claude Code should read this spec fully before writing any
+> for a backend-only feature). The agent should read this spec fully before writing any
 > code, and should stop and ask if anything below is ambiguous rather than guessing.
 
 ## 1. Goal

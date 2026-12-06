@@ -3,7 +3,7 @@
 1. If current-feature.md already has an active feature (Status is Not Started or
    In Progress), stop and ask before replacing it.
 
-2. Check $ARGUMENTS (after "load"):
+2. Check the arguments (after "load"):
    - `slice <n>` (lite mode): take slice n from `context/SPEC.md`, plus the acceptance
      criteria and assumptions that apply to it.
    - A single word with no spaces: look for `context/features/{name}.md` or

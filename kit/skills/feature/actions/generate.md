@@ -1,6 +1,6 @@
 # Generate Action
 
-1. Check $ARGUMENTS (after "generate"):
+1. Check the arguments (after "generate"):
    - If it has text, find the matching Phase or section in `context/ROADMAP.md`.
    - If it is blank, list the ROADMAP phases and ask which one to generate. Don't
      generate anything until the user picks.

@@ -1,7 +1,7 @@
 # History
 
 Append-only log of completed features, earliest to latest. Written by `/feature complete`.
-Not imported into `CLAUDE.md` on purpose: read it when you need to know why something
+Not imported into `AGENTS.md` on purpose: read it when you need to know why something
 was built the way it was.
 
 Entry format:

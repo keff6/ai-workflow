@@ -10,6 +10,6 @@
 5. Full mode: create and check out the feature branch (`feature/<slug>` from the H1).
    Lite mode: stay on the current branch.
 6. Implement the goals one by one. After each goal, run the project's lint/typecheck
-   (and tests, if the goal touches tested logic) from `CLAUDE.md`, and fix failures
+   (and tests, if the goal touches tested logic) from `AGENTS.md`, and fix failures
    before moving on.
 7. When done, list each goal with how it was verified, then suggest `/feature review`.

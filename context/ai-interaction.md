@@ -28,7 +28,7 @@ Do NOT commit without permission and until the checks pass. If they fail, fix th
 
 ## Lite mode (time-boxed work)
 
-When `CLAUDE.md` says **Workflow mode: lite**:
+When `AGENTS.md` says **Workflow mode: lite**:
 
 - Keep the time box in mind. Before starting a slice, say if it risks not fitting.
 - Prefer the simplest thing that meets the acceptance criteria; note shortcuts in the
@@ -46,7 +46,7 @@ Full mode: a new branch for every feature/fix, named **feature/[feature]** or
 - Stage files by name; never `git add -A` or `git add .`
 - Use conventional commit messages (feat:, fix:, chore:, etc.)
 - Keep commits focused (one feature/fix/slice per commit)
-- Never put "Generated With Claude" or co-author lines in commit messages
+- Never put AI attribution ("Generated with ...") or co-author lines in commit messages
 
 ## When Stuck
 
