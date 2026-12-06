@@ -10,6 +10,11 @@ version changelog.
 
 ## [Unreleased]
 
+### Fixed
+- New projects no longer receive the kit's own `HISTORY.md` entries. Templates now ship
+  from `kit/AGENTS.md` and `kit/context/`; the repo-root copies are the kit's own working
+  context. Installing into the kit's checkout skips them.
+
 ## [0.1.0] - 2026-12-06
 
 First public release.

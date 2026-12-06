@@ -6,8 +6,9 @@ Usage:
     python3 install.py [target] [--agents claude,codex,cursor,copilot,gemini|all]
                        [--ref REF | --source DIR] [--version] [--force] [--dry-run] [--lite] [--playwright]
 
-The repo holds one tool-neutral source (AGENTS.md, context/, kit/); this script writes
-each agent's native files from it. Existing files are never overwritten unless --force
+The repo holds one tool-neutral source under kit/ (AGENTS.md and context/ templates,
+skill, agents, MCP servers); this script writes each agent's native files from it. The
+repo's own root AGENTS.md and context/ are its working context and are never installed. Existing files are never overwritten unless --force
 is given; JSON/TOML config files (MCP servers, Gemini settings) are merged, not replaced.
 Choices not set by a flag are asked in the terminal.
 """
@@ -208,9 +209,11 @@ def mcp_outputs(target, servers):
     raise ValueError(target)
 
 
-def plan(root, targets, lite, playwright):
+def plan(root, targets, lite, playwright, templates=True):
     """Return {relative path: (kind, payload)} describing every file to write or merge."""
     out = {}
+    # Templates live in kit/; refs from before v0.1.1 kept them at the repo root.
+    template_root = root / "kit" if (root / "kit/AGENTS.md").is_file() else root
 
     def add(path, kind, payload):
         path = Path(path)
@@ -219,14 +222,14 @@ def plan(root, targets, lite, playwright):
         else:
             out[path] = (kind, payload)
 
-    for name in COMMON_PATHS:
-        src = root / name
+    for name in COMMON_PATHS if templates else []:
+        src = template_root / name
         files = sorted(p for p in src.rglob("*") if p.is_file()) if src.is_dir() else [src]
         for f in files:
             text = f.read_text(encoding="utf-8")
             if lite and name == "AGENTS.md":
                 text = text.replace(MODE_LINE, "**Workflow mode:** lite")
-            add(f.relative_to(root), "file", text)
+            add(f.relative_to(template_root), "file", text)
 
     servers = json.loads((root / "kit/mcp.json").read_text(encoding="utf-8")) if playwright else {}
     agents = [split_frontmatter(p.read_text(encoding="utf-8")) for p in sorted((root / "kit/agents").glob("*.md"))]
@@ -378,7 +381,11 @@ def main():
             archive = Path(tmp) / "kit.tar.gz"
             download(args.ref, archive)
             root = safe_extract(archive, Path(tmp) / "src")
-        results = apply(target, plan(root, targets, lite, playwright), args.force, args.dry_run)
+        # Installing the kit into its own checkout: keep the repo's own AGENTS.md and context/.
+        templates = root != target
+        if not templates:
+            print("Installing into the kit's own checkout: skipping AGENTS.md and context/.")
+        results = apply(target, plan(root, targets, lite, playwright, templates), args.force, args.dry_run)
 
     prefix = "[dry run] would " if args.dry_run else ""
     for action, rel in results:

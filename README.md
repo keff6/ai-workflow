@@ -38,7 +38,7 @@ from `AGENTS.md`. Only `AGENTS.md`, `coding-standards.md`, and `ROADMAP.md` (or
    curl -fsSL https://raw.githubusercontent.com/keff6/ai-workflow/master/install.py | python3 -
    ```
 
-   It copies `AGENTS.md` and `context/`, then writes the native files for each agent you
+   It copies the `AGENTS.md` and `context/` templates, then writes the native files for each agent you
    pick (see [Supported agents](#supported-agents)) into the current folder (or pass a
    path: `python3 - ~/projects/new-app`). It asks which agents, whether to use lite mode
    and whether to include the Playwright MCP server; skip the questions with
@@ -78,13 +78,16 @@ skill: start"). Every tool can also delegate to the agents by name.
 
 | Path | What it is |
 |---|---|
-| `AGENTS.md`, `context/` | Copied as-is |
+| `kit/AGENTS.md`, `kit/context/` | Templates, copied as-is to `AGENTS.md` and `context/` |
 | `kit/skills/feature/` | The skill, in the open Agent Skills format. `{{ARGS}}` becomes `$ARGUMENTS` for Claude, plain wording elsewhere |
 | `kit/agents/*.md` | Agent prompts with neutral frontmatter: `capabilities: [read, search, shell, write, browser, diagnostics]` and `model: fast \| inherit`, mapped to each tool's own tool names (a capability a tool lacks is dropped; `browser` agents need `--playwright`) |
 | `kit/mcp.json` | MCP servers as `{name: {command, args, env}}` |
 
-To work on the kit with an agent, generate its files locally (they are gitignored):
-`python3 install.py . --source . --agents claude`.
+The root `AGENTS.md` and `context/` are this repo's own working context (its history,
+current feature, instructions), not templates: they are never installed. To work on the
+kit with an agent, generate its files locally (they are gitignored):
+`python3 install.py . --source . --agents claude`. Installing into the kit's own checkout
+skips `AGENTS.md` and `context/`, even with `--force`.
 
 Tool file layouts were checked against each tool's docs in December 2026; they change
 often, so re-check when a tool ships a major update.
@@ -210,7 +213,7 @@ flowchart LR
 | `explain` | Summarizes what changed and why, file by file |
 | `complete` | Runs checks, stages by name, asks before committing; merges and logs to `HISTORY.md` (full) or ticks the slice (lite) |
 
-### Context files (`context/`)
+### Context files (`kit/context/`, installed as `context/`)
 
 | File | Role |
 |---|---|

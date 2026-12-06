@@ -4,7 +4,11 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor, GitHub Copilot, Gemin
 working in this repository. This is the single source of project instructions; tool
 specific files (e.g. `CLAUDE.md`) only point here.
 
-## <Project Name>
+## ai-workflow
+
+A portable, spec-driven workflow kit for coding agents: a `feature` skill, five agents,
+context-file templates and a one-line installer that renders them for Claude Code, Codex
+CLI, Cursor, GitHub Copilot and Gemini CLI.
 
 **Workflow mode:** full <!-- full | lite — see the `feature` skill's SKILL.md -->
 
@@ -23,16 +27,25 @@ Not loaded by default: `context/HISTORY.md` (past features and why), `context/RO
 ## Commands
 
 ```bash
-# npm run dev        # <fill in: start dev server>
-# npm run build      # <fill in: production build>
-# npm run lint       # <fill in: lint>
-# npm run typecheck  # <fill in: e.g. tsc --noEmit>
-# npm test           # <fill in: test runner>
+python3 install.py /path/to/scratch --source . --agents all --dry-run   # check what an install writes
+python3 install.py . --source . --agents claude                         # generate this repo's own agent files (gitignored)
+python3 scripts/release.py <major|minor|patch|X.Y.Z>                    # cut a release (see README)
 ```
+
+There is no build, lint or test suite; verify installer changes with a scratch install.
 
 ## Stack
 
+Python 3 standard library only (`install.py`, `scripts/release.py`) and Markdown.
+
 ## Architecture
+
+- `kit/` is everything that ships: `AGENTS.md` and `context/` templates, the `feature`
+  skill, agent prompts and MCP servers. Edit templates there.
+- The root `AGENTS.md` (this file) and `context/` are this repo's own working context.
+  They are never installed, so its history and current feature stay out of new projects.
+- `install.py` renders `kit/` into each agent's native files; see the README's
+  "Source layout" table.
 
 ## Database
 
